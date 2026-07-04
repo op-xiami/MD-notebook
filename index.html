@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#f6f2ea">
+  <meta name="description" content="极简本地 Markdown 笔记本">
+  <title>笔记</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- 列表页 -->
+    <section class="page" id="listPage">
+      <header class="list-header">
+        <div class="list-title">笔记</div>
+        <div class="list-count" id="listCount">共 0 篇</div>
+      </header>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="搜索笔记…" autocomplete="off">
+      </div>
+
+      <div class="notes" id="notesList">
+        <!-- 由 app.js 渲染 -->
+      </div>
+
+      <div class="empty-hint" id="emptyHint" hidden>
+        <div class="empty-emoji">📝</div>
+        <div class="empty-text">还没有笔记<br>点右下 + 开始写</div>
+      </div>
+
+      <button class="fab" id="fabNew" aria-label="新建笔记">+</button>
+
+      <button class="menu-btn" id="menuBtn" aria-label="菜单">⋯</button>
+    </section>
+
+    <!-- 编辑页 -->
+    <section class="page hidden" id="editPage">
+      <header class="edit-header">
+        <button class="back" id="backBtn" aria-label="返回">‹</button>
+        <div class="edit-actions">
+          <button id="previewBtn" aria-label="预览">👁</button>
+          <button id="moreBtn" aria-label="更多">⋯</button>
+        </div>
+      </header>
+
+      <div class="editor" id="editorPane">
+        <input class="edit-title" id="editTitle" placeholder="标题" autocomplete="off">
+        <textarea class="edit-body" id="editBody" placeholder="开始写…" spellcheck="false"></textarea>
+      </div>
+
+      <div class="preview" id="previewPane" hidden>
+        <h1 class="preview-title" id="previewTitle"></h1>
+        <article class="preview-body" id="previewBody"></article>
+      </div>
+
+      <footer class="edit-meta">
+        <span id="wordCount">0 字</span>
+        <span id="saveStatus">已保存</span>
+      </footer>
+    </section>
+
+    <!-- 菜单弹层 -->
+    <div class="sheet-mask hidden" id="sheetMask"></div>
+    <div class="sheet hidden" id="sheet">
+      <div class="sheet-title">笔记</div>
+      <button class="sheet-item" data-action="export">📤 导出全部（.json）</button>
+      <button class="sheet-item" data-action="import">📥 导入备份</button>
+      <button class="sheet-item" data-action="fontsize">🔤 字体大小</button>
+      <button class="sheet-item danger" data-action="delete" id="deleteItem" hidden>🗑 删除当前笔记</button>
+      <button class="sheet-item cancel" data-action="cancel">取消</button>
+    </div>
+
+    <!-- 隐藏的文件导入 -->
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+    <!-- 提示条 -->
+    <div class="toast" id="toast" hidden></div>
+
+  </div>
+
+  <script src="./vendor/marked.min.js"></script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    // 注册 Service Worker（PWA 离线）
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
